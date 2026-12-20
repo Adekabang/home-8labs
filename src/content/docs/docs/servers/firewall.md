@@ -3,8 +3,8 @@ title: Manage server firewall rules safely
 description: Review rule order, management access, templates, and the non-atomic web preset before changing the server firewall.
 contentId: servers-firewall
 owner: 8Labs support
-reviewedVersion: LabsPanel 5.3.15
-reviewedDate: 2026-11-02
+reviewedVersion: "LabsPanel 6.0.43"
+reviewedDate: "2026-12-21"
 translationStatus: original
 ---
 
@@ -27,6 +27,19 @@ Before proceeding:
 - Ensure nobody else edits the rule list during your change.
 
 Adding a rule attempts to enable the VM firewall **before** creating the rule. Existing deny rules or default policy can disconnect you before a new allow is installed. A successful rule creation alone does not prove effective enforcement; confirm behavior.
+
+## Check whether rules can filter traffic
+
+Open **Firewall** on the selected server. Read the status above the rule list, then choose **Check again** after an administrator corrects a problem.
+
+| What the status reports | What it means |
+| --- | --- |
+| Enabled on all network interfaces | The datacenter and VM switches are on, the node service is running and all current interfaces have filtering enabled. Test the actual connection separately. |
+| Datacenter or VM firewall off, or node service stopped | Saved rules may have no effect. Ask your provider to check the named layer. |
+| At least one interface has filtering off | Other interfaces may still filter traffic. Tell support which address you are testing. |
+| Could not verify | The check could not confirm the reported layer. Keep your console open and contact support before relying on a rule. |
+
+A saved **ACCEPT** rule cannot create a NAT mapping or open a port inside the guest. For NAT, verify the [public port and guest port](/docs/servers/network/#port-forwards-nat) as well.
 
 ## Understand order and default policies
 

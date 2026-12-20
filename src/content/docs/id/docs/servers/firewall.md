@@ -3,8 +3,8 @@ title: Mengelola aturan firewall server dengan aman
 description: Tinjau urutan aturan, akses pengelolaan, templat, dan preset web yang tidak atomik sebelum mengubah firewall server.
 contentId: servers-firewall
 owner: 8Labs support
-reviewedVersion: LabsPanel 5.3.15
-reviewedDate: 2026-11-02
+reviewedVersion: "LabsPanel 6.0.43"
+reviewedDate: "2026-12-21"
 translationStatus: translated
 ---
 
@@ -13,6 +13,19 @@ translationStatus: translated
 ![Halaman Firewall menampilkan panduan urutan aturan first-match dan belum ada aturan firewall.](../../../../../assets/docs/server-firewall.webp)
 
 _Aturan firewall dan panduan urutan aturan._
+
+## Periksa apakah aturan firewall dapat menyaring trafik
+
+Buka **Firewall** pada server yang dipilih. Baca status di atas daftar aturan. Pilih **Check again** setelah administrator memperbaiki masalah.
+
+| Status | Artinya |
+| --- | --- |
+| **Firewall enabled on all network interfaces** | Firewall pusat data dan VM aktif. Layanan di node berjalan. Semua antarmuka memakai filter. Uji koneksi secara terpisah. |
+| Firewall pusat data atau VM mati, atau layanan di node berhenti | Aturan yang tersimpan mungkin tidak berlaku. Minta penyedia memeriksa bagian yang disebutkan. |
+| **At least one network interface has filtering turned off** | Antarmuka lain mungkin masih menyaring trafik. Beri tahu dukungan alamat yang Anda uji. |
+| **Could not verify** | Panel belum dapat memastikan status bagian tersebut. Biarkan konsol tetap terbuka. Hubungi dukungan sebelum mengandalkan aturan itu. |
+
+Menyimpan aturan **ACCEPT** tidak membuat pemetaan NAT atau membuka port di sistem tamu. Untuk NAT, periksa juga [port publik dan port VM](/id/docs/servers/network/#port-forwards-nat).
 
 ## Pengguna, izin, dan prasyarat
 

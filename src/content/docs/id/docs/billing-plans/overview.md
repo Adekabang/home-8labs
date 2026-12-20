@@ -3,8 +3,8 @@ title: "Tagihan, paket, dan faktur"
 description: "Gunakan Client Panel sebagai acuan harga dan pembayaran layanan 8Labs."
 contentId: "customer-billing-plans-overview"
 owner: "8Labs support"
-reviewedVersion: "LabsPanel 6.0.17"
-reviewedDate: "2026-11-19"
+reviewedVersion: "LabsPanel 6.0.43"
+reviewedDate: "2026-12-21"
 translationStatus: "translated"
 ---
 
@@ -20,6 +20,8 @@ Periksa ringkasan pembayaran saat ini, bukan tabel harga lama.
 Periksa vCPU, memori, penyimpanan, kuota transfer, jenis IP, masa layanan, pajak, dan ketentuan perpanjangan.
 Jangan menyimpulkan kebijakan pengembalian dana, jaminan uptime, atau hak cadangan dari panduan perangkat lunak ini.
 
+Bagikan hanya tautan produk awal. URL formulir pemesanan yang sudah diisi dapat memuat data pribadi. Jika Anda pernah membagikan tautan berisi kata sandi VM, segera ganti kata sandi tersebut di dalam VM.
+
 ## Bayar dan periksa konfirmasinya
 
 1. Masuk ke Client Panel dengan akun layanan.
@@ -33,6 +35,19 @@ Pembayaran yang dikirim ke bank atau gateway belum tentu sudah dikonfirmasi di C
 Jangan membayar ulang hanya karena penyediaan server masih mengantre.
 Jika status tetap tertunda, kirim referensi faktur dan waktu pembayaran melalui dukungan privat.
 Jangan memublikasikan bukti transfer, rincian rekening, atau tautan pembayaran.
+
+## Pantau pesanan sampai VM siap
+
+Buka **Services** di Client Panel. Pilih ID layanan yang tertera pada pesanan. Dua layanan bisa memakai hostname yang sama. Biarkan halaman layanan terbuka agar Anda dapat melihat perubahan status.
+
+| Status | Tindakan |
+| --- | --- |
+| **Awaiting activation** atau **Waiting for a provisioning worker** | Periksa faktur sekali. Pesanan yang sudah dibayar masih bisa menunggu giliran. |
+| **Creating your VM and installing the OS** | Tunggu hingga instalasi selesai. Tautan ke server belum tersedia. |
+| **VM ready** | Pilih **Go to Server**. Selesaikan autentikasi dua faktor jika diminta. Periksa server, status daya, dan alamat IP. |
+| **Provisioning needs attention** | Kirim ID layanan dan referensi faktur ke dukungan melalui kanal privat. Jangan memesan atau membayar lagi. |
+
+Jika tautan masuk kedaluwarsa, buka kembali layanan yang sama. Pilih **Go to Server** lagi. Jangan bagikan tautan masuk. Jika VM lain terbuka, jangan ubah apa pun. Hubungi dukungan.
 
 ## Temukan faktur dan data penagihan
 
@@ -56,6 +71,10 @@ Tunggu operasi sumber daya yang disetujui. Lakukan shutdown terkendali lalu star
 Jika operasi tertunda atau hasilnya belum diketahui, hubungi dukungan sebelum perubahan lain. Jangan mengirim ulang perubahan yang mengalami timeout, membayar ulang, atau menerapkan target sumber daya lama. Muat ulang dan minta peninjauan jika paket tujuan berubah.
 
 ## Hentikan, batalkan, atau minta peninjauan pengembalian dana
+
+**Pembatalan langsung menghapus VM beserta datanya.** Simpan salinan data di luar VM terlebih dahulu. Periksa ID layanan dan waktu pembatalan sebelum mengonfirmasi.
+
+**Cancellation received. Removing your VM.** berarti penghapusan masih berlangsung. Tunggu hingga muncul **Cancelled. VM removed.** Jika halaman meminta Anda memeriksa penghapusan, kirim ID layanan ke dukungan. Penghapusan VM tidak menjamin pengembalian dana.
 
 Server yang mati tetap menyimpan sumber daya dan belum tentu berhenti ditagih.
 Menghapus server dapat menghancurkan data tanpa membatalkan layanan penyedia.

@@ -3,8 +3,8 @@ title: Secure and recover your account
 description: Manage your password, two-factor authentication, recovery codes, browser sessions, and account SSH public keys.
 contentId: account-security
 owner: 8Labs support
-reviewedVersion: LabsPanel 6.0.17
-reviewedDate: 2026-11-19
+reviewedVersion: "LabsPanel 6.0.43"
+reviewedDate: "2026-12-21"
 translationStatus: original
 ---
 
@@ -30,7 +30,7 @@ Before initial TOTP setup, TOTP is not yet active. A linked account therefore ne
 
 Confirm a sensitive action with an authenticator code, then return to the form and explicitly save.
 
-The hosted Paymenter PIN generator is not currently available. Contact [support](/docs/help/contact/) if the selected method requires it. The steps below describe the supported flow once the matching service and generator are available. Panel support alone does not establish billing-portal availability. Do not use password or email recovery to bypass the required approval.
+Sign in to Client Panel with your own customer account. The PIN option requires an active, linked service and a pending request from your current Cloud Panel session. It is unavailable during support impersonation. If the option is missing, confirm the service ID and contact [support](/docs/help/contact/). Never share a PIN or use password recovery to skip approval.
 
 1. Request approval in the Panel identity dialog for the intended action and matching service.
 2. Open that same service in your billing account and generate its eight-digit PIN, if available.
