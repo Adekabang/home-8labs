@@ -3,8 +3,8 @@ title: Mengamankan dan memulihkan akun
 description: Kelola kata sandi, autentikasi dua faktor, kode pemulihan, sesi browser, dan kunci publik SSH akun.
 contentId: account-security
 owner: 8Labs support
-reviewedVersion: LabsPanel 6.0.17
-reviewedDate: 2026-11-19
+reviewedVersion: "LabsPanel 6.0.43"
+reviewedDate: "2026-12-21"
 translationStatus: translated
 ---
 
@@ -30,7 +30,7 @@ Sebelum penyiapan TOTP pertama, TOTP belum aktif. Karena itu, akun terhubung mem
 
 Konfirmasikan tindakan sensitif dengan kode autentikator, lalu kembali ke formulir dan simpan secara eksplisit.
 
-Pembuat PIN Paymenter pada layanan saat ini belum tersedia. Hubungi [dukungan](/id/docs/help/contact/) jika metode yang dipilih memerlukannya. Langkah di bawah menjelaskan alur yang didukung setelah layanan yang cocok dan pembuat PIN tersedia. Dukungan Panel saja tidak membuktikan ketersediaan pada portal penagihan. Jangan memakai pemulihan kata sandi atau email untuk melewati persetujuan yang diwajibkan.
+Masuk ke Client Panel dengan akun pelanggan Anda sendiri. Opsi PIN memerlukan layanan aktif yang sudah terhubung dan permintaan dari sesi Cloud Panel yang masih terbuka. Opsi ini tidak tersedia saat staf dukungan mengakses akun atas nama Anda. Jika opsi PIN tidak muncul, periksa ID layanan lalu hubungi [dukungan](/id/docs/help/contact/). Jangan bagikan PIN atau memakai pemulihan kata sandi untuk melewati persetujuan.
 
 1. Minta persetujuan melalui dialog identitas Panel untuk tindakan dan layanan yang dituju.
 2. Buka layanan yang sama pada akun penagihan lalu buat PIN delapan digit, jika tersedia.

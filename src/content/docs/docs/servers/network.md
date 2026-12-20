@@ -3,8 +3,8 @@ title: Server addresses and network access
 description: Read IPv4, IPv6, and NAT endpoints, select a primary IPv4, and distinguish saved network settings from guest configuration.
 contentId: servers-network
 owner: 8Labs support
-reviewedVersion: LabsPanel 5.3.15
-reviewedDate: 2026-11-02
+reviewedVersion: "LabsPanel 6.0.43"
+reviewedDate: "2026-12-21"
 translationStatus: original
 ---
 
@@ -17,6 +17,16 @@ This guide is for server owners and authorized collaborators at [cloud.8labs.id]
 Changing the primary IPv4 or nameservers requires `settings.manage`. This does not grant `firewall.manage` or permission to allocate new addresses.
 
 Before changes, record the existing configuration and confirm working [console access](/docs/servers/console/). Arrange a maintenance window if guest changes require downtime.
+
+## Choose the address for your connection
+
+| Network | Connect to |
+| --- | --- |
+| Public IPv4 | The assigned public IP and the port where your service listens. Check the server and guest firewall rules. |
+| NAT IPv4 | The gateway host and **public** port under **Overview → Network**. The gateway forwards traffic to the private guest port. |
+| Virtual network | The address on that network from a connected peer. This does not provide an internet-facing port. |
+
+For example, if the mapping shows `gateway.example:2204 → :22`, connect to `gateway.example` on port `2204`. Keep SSH listening on port `22` inside the guest. Replace the example with your assigned endpoint. If a mapping is missing, contact support before changing the guest address.
 
 ## Read assigned IPv4 and IPv6 addresses
 

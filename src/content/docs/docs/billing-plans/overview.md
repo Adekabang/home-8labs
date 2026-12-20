@@ -3,8 +3,8 @@ title: "Billing, plans, and invoices"
 description: "Use Client Panel as the authority for hosted prices and payment terms."
 contentId: "customer-billing-plans-overview"
 owner: "8Labs support"
-reviewedVersion: "LabsPanel 6.0.17"
-reviewedDate: "2026-11-19"
+reviewedVersion: "LabsPanel 6.0.43"
+reviewedDate: "2026-12-21"
 translationStatus: "original"
 ---
 
@@ -24,6 +24,8 @@ Do not infer a refund policy, uptime guarantee, or backup entitlement from this 
 
 <span id="payment-methods"></span><span id="topping-up"></span><span id="who-pays"></span><span id="solvency"></span>
 
+Share only the original product link. A filled checkout URL can contain sensitive setup details. If you shared a link containing your VM password, change that password inside the VM.
+
 ## Make and verify a payment
 
 1. Sign in to Client Panel with the service account.
@@ -37,6 +39,19 @@ A payment submitted to a bank or gateway is not necessarily confirmed in Client 
 Do not create duplicate payments because provisioning is still queued.
 If the status remains pending, contact support privately with the invoice reference and payment time.
 Never post transfer receipts, account details, or payment links publicly.
+
+## Follow a paid order to your VM
+
+Open **Services** in Client Panel and select the service ID from your order. Two services can have the same hostname. Keep the service page open while the progress updates.
+
+| Status | What to do |
+| --- | --- |
+| **Awaiting activation** or **Waiting for a provisioning worker** | Check the invoice once. A paid order may still be queued. |
+| **Creating your VM and installing the OS** | Wait for installation. The server link is not available yet. |
+| **VM ready** | Choose **Go to Server**. Complete two-factor authentication if prompted. Check the selected server, power state and assigned addresses. |
+| **Provisioning needs attention** | Contact support privately with the service ID and invoice reference. Do not order or pay again. |
+
+If sign-in expires, return to that service and choose **Go to Server** again. Never share the sign-in link. If a different VM opens, leave its controls untouched and contact support.
 
 <span id="billing-details-on-your-invoice"></span><span id="invoices-tax"></span>
 <span id="invoices-amp-tax"></span><span id="invoices--tax"></span>
@@ -68,6 +83,10 @@ If an operation is pending or its outcome is unknown, contact support before ano
 <span id="deleting-a-server-amp-refunds"></span><span id="deleting-a-server--refunds"></span>
 
 ## Stop, cancel, or request a refund review
+
+**Immediate cancellation deletes the VM and its data.** Save a copy outside the VM first. Check the service ID and the selected timing before you confirm.
+
+**Cancellation received. Removing your VM.** means the request is in progress. Wait for **Cancelled. VM removed.** If the page asks you to check removal, give support the service ID. VM removal does not confirm a refund.
 
 Stopping a server retains its runtime resources and does not necessarily stop provider charges.
 Deleting a server can destroy data without cancelling the provider service.

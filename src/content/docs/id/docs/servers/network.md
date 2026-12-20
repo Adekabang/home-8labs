@@ -3,8 +3,8 @@ title: Alamat server dan akses jaringan
 description: Baca alamat IPv4, IPv6, dan endpoint NAT, pilih IPv4 utama, serta bedakan pengaturan tersimpan dari konfigurasi sistem tamu.
 contentId: servers-network
 owner: 8Labs support
-reviewedVersion: LabsPanel 5.3.15
-reviewedDate: 2026-11-02
+reviewedVersion: "LabsPanel 6.0.43"
+reviewedDate: "2026-12-21"
 translationStatus: translated
 ---
 
@@ -17,6 +17,16 @@ Panduan ini untuk pemilik server dan kolaborator berwenang di [cloud.8labs.id](h
 Mengubah IPv4 utama atau nameserver memerlukan `settings.manage`. Izin ini tidak memberikan `firewall.manage` atau hak mengalokasikan alamat baru.
 
 Sebelum mengubah jaringan, catat konfigurasi lama dan pastikan [konsol](/id/docs/servers/console/) berfungsi. Siapkan waktu pemeliharaan jika perubahan sistem tamu memerlukan penghentian layanan.
+
+## Pilih alamat untuk terhubung
+
+| Jaringan | Tujuan koneksi |
+| --- | --- |
+| Public IPv4 | Gunakan IP publik yang diberikan dan port layanan. Periksa aturan firewall server dan sistem tamu. |
+| NAT IPv4 | Gunakan host gateway dan **port publik** di **Overview → Network**. Gateway meneruskan koneksi ke port privat VM. |
+| Virtual network | Gunakan alamat jaringan tersebut dari perangkat yang terhubung ke jaringan yang sama. Jaringan ini tidak menyediakan port publik. |
+
+Contoh pemetaan `gateway.example:2204 → :22` berarti Anda terhubung ke `gateway.example` melalui port `2204`. SSH di VM tetap memakai port `22`. Ganti contoh tersebut dengan alamat dan port layanan Anda. Jika pemetaan belum muncul, hubungi dukungan sebelum mengubah alamat VM.
 
 ## Membaca alamat IPv4 dan IPv6
 
