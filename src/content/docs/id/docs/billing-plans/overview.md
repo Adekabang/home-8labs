@@ -20,7 +20,9 @@ Periksa ringkasan pembayaran saat ini, bukan tabel harga lama.
 Periksa vCPU, memori, penyimpanan, kuota transfer, jenis IP, masa layanan, pajak, dan ketentuan perpanjangan.
 Jangan menyimpulkan kebijakan pengembalian dana, jaminan uptime, atau hak cadangan dari panduan perangkat lunak ini.
 
-Bagikan hanya tautan produk awal. URL formulir pemesanan yang sudah diisi dapat memuat data pribadi. Jika Anda pernah membagikan tautan berisi kata sandi VM, segera ganti kata sandi tersebut di dalam VM.
+Bagikan tautan produk awal. Tautan pemesanan dapat menyimpan pilihan paket dan opsi produk. Saat membuka kembali tautan, pilih ulang sistem operasi dan masukkan nama host (hostname). Formulir saat ini tidak mencantumkan kata sandi VM atau nama host di URL.
+
+Tautan lama masih bisa memuat data pribadi. Jika Anda pernah membagikan tautan berisi kata sandi VM, segera ganti kata sandi tersebut di dalam VM. Jangan kirim tautan lama dalam tiket bantuan.
 
 ## Bayar dan periksa konfirmasinya
 

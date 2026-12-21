@@ -24,7 +24,9 @@ Do not infer a refund policy, uptime guarantee, or backup entitlement from this 
 
 <span id="payment-methods"></span><span id="topping-up"></span><span id="who-pays"></span><span id="solvency"></span>
 
-Share only the original product link. A filled checkout URL can contain sensitive setup details. If you shared a link containing your VM password, change that password inside the VM.
+Share the original product link. Checkout links can keep the plan and product options. When you reopen a link, select the operating system again and enter the hostname. The current checkout keeps the VM password and hostname out of the URL.
+
+Older links can still contain sensitive details. If you shared a link that included a VM password, change that password inside the VM. Keep the old link out of support tickets.
 
 ## Make and verify a payment
 
