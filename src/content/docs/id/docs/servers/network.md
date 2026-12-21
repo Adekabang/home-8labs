@@ -3,8 +3,8 @@ title: Alamat server dan akses jaringan
 description: Baca alamat IPv4, IPv6, dan endpoint NAT, pilih IPv4 utama, serta bedakan pengaturan tersimpan dari konfigurasi sistem tamu.
 contentId: servers-network
 owner: 8Labs support
-reviewedVersion: "LabsPanel 6.0.43"
-reviewedDate: "2026-12-21"
+reviewedVersion: "LabsPanel 6.0.47"
+reviewedDate: "2026-12-22"
 translationStatus: translated
 ---
 
@@ -85,20 +85,29 @@ Pastikan konsol berfungsi. Gunakan aturan individual jika akses pengelolaan haru
 
 ## Mengakses server melalui port forward NAT
 
-IPv4 privat tidak dapat diakses langsung dari internet publik. Jika tersedia, **Overview → Network → Port Forwards** menampilkan endpoint publik yang tercatat.
+Di 8Labs, tim dukungan masih mengatur port NAT di gateway. Anda dapat melihat dan menyalin pemetaan yang sudah tercatat. Pembelian VPS tidak otomatis membuka port SSH atau RDP.
 
-```text
-TCP  gateway.example.com:20022  →  :22  SSH
-TCP  gateway.example.com:20080  →  :80
-```
+1. Buka **Overview → Network → Port Forwards** di Cloud Panel.
+2. Cari protokol dan port privat yang sesuai dengan layanan di VM.
+3. Pilih **Copy endpoint** untuk menyalin alamat gateway dan port publik.
+4. Gunakan alamat dan port publik itu di aplikasi SSH atau Remote Desktop.
 
-Artinya, `<host gateway>:<port publik>` diteruskan ke `<port privat>` server. Pada contoh SSH, hubungkan ke `gateway.example.com` pada port `20022`, bukan `22`.
+Contoh berikut memakai alamat fiktif. Ganti alamat dan port dengan nilai di panel Anda.
 
-Gunakan **Copy endpoint** untuk menyalin `host:port`. Perhatikan protokol: catatan TCP tidak membentuk pemetaan UDP. Daftar hanya muncul jika ada catatan.
+| Pemetaan TCP | Tujuan dari internet | Port layanan di VM |
+| --- | --- | --- |
+| SSH | `gateway.example.com:20022` | `22` |
+| RDP | `gateway.example.com:43389` | `3389` |
 
-Entri ini adalah metadata hanya-baca. Mencatat atau menampilkan pemetaan **tidak** membuat aturan gateway. Minta dukungan mengatur dan memverifikasi aturan gateway sebenarnya. Akses melalui IP publik tidak memerlukan mekanisme NAT ini.
+Bagian **Port Forwards** hanya muncul jika ada catatan. Jika bagian ini kosong atau alamat gateway tidak lengkap, [hubungi dukungan](/id/docs/help/contact/). Sertakan ID server, port privat, protokol (TCP, UDP, atau keduanya), dan tujuan penggunaan. Jangan kirim kata sandi atau kunci privat.
 
-Untuk pemetaan baru, sertakan identitas server, port privat tujuan, kebutuhan TCP/UDP, dan kegunaannya. Jangan kirim kredensial.
+### Mengubah port SSH atau RDP di VM
+
+Buka [konsol](/id/docs/servers/console/) sebelum mengubah port. Pertahankan sesi lama sampai koneksi baru berhasil.
+
+Misalnya, Anda ingin memindahkan SSH dari port privat `22` ke `2222`. Minta dukungan mengarahkan port publik ke `2222` dan mengonfirmasi alamat akhirnya. Sesuaikan layanan dan firewall di VM. Uji koneksi baru melalui alamat publik yang dikonfirmasi. Setelah berhasil, tutup akses lama yang tidak diperlukan.
+
+Catatan di panel tidak menjamin trafik mencapai VM. Jika koneksi gagal, periksa layanan di VM, protokol, dan kedua firewall. Minta dukungan memeriksa aturan gateway sebelum mencoba lagi.
 
 ## Nameserver dan DNS
 

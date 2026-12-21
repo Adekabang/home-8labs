@@ -3,8 +3,8 @@ title: Server addresses and network access
 description: Read IPv4, IPv6, and NAT endpoints, select a primary IPv4, and distinguish saved network settings from guest configuration.
 contentId: servers-network
 owner: 8Labs support
-reviewedVersion: "LabsPanel 6.0.43"
-reviewedDate: "2026-12-21"
+reviewedVersion: "LabsPanel 6.0.47"
+reviewedDate: "2026-12-22"
 translationStatus: original
 ---
 
@@ -85,20 +85,29 @@ Keep a working console available. Use individual rules instead if management acc
 
 ## Connect through recorded NAT port forwards
 
-A private IPv4 address is not directly reachable from the public internet. When provided, **Overview → Network → Port Forwards** lists recorded public endpoints.
+8Labs support currently configures NAT rules on the gateway. You can view and copy recorded mappings. Buying a VPS does not automatically open SSH or RDP.
 
-```text
-TCP  gateway.example.com:20022  →  :22  SSH
-TCP  gateway.example.com:20080  →  :80
-```
+1. In Cloud Panel, open **Overview → Network → Port Forwards**.
+2. Find the protocol and private port for the service in your VM.
+3. Select **Copy endpoint** to copy the gateway address and public port.
+4. Use that address and public port in your SSH or Remote Desktop client.
 
-Read this as `<gateway host>:<public port>` forwarding to the server's `<private port>`. For the SSH example, connect to `gateway.example.com` on port `20022`, not port `22`.
+Replace these example addresses and ports with the values in your panel.
 
-Use **Copy endpoint** to copy `host:port`. The protocol matters: a TCP record does not establish a UDP mapping. The list appears only when records exist.
+| TCP mapping | Connect from the internet to | Service port in the VM |
+| --- | --- | --- |
+| SSH | `gateway.example.com:20022` | `22` |
+| RDP | `gateway.example.com:43389` | `3389` |
 
-These entries are read-only metadata. Recording or displaying a mapping does **not** provision a gateway rule. Ask support to configure and verify the actual gateway mapping. Public-IP access does not require this NAT mechanism.
+**Port Forwards** appears only when records exist. If the section or gateway address is missing, [contact support](/docs/help/contact/). Include the server ID, private port, protocol (TCP, UDP, or both), and purpose. Never send passwords or private keys.
 
-For a new mapping, provide the server identifier, intended private port, TCP/UDP requirement, and purpose. Do not send credentials.
+### Change the SSH or RDP port in the VM
+
+Open the [console](/docs/servers/console/) before changing ports. Keep your existing session open until a new connection succeeds.
+
+For example, you want to move SSH from private port `22` to `2222`. Ask support to forward the public port to `2222` and confirm the resulting endpoint. Update the service and firewall in the VM. Test a new connection through the confirmed public endpoint. Close unused access to the old port only after the test succeeds.
+
+A panel record does not prove traffic reaches your VM. If the connection fails, check the guest service, protocol, and both firewalls. Ask support to verify the gateway rule before retrying.
 
 ## Nameservers and DNS
 

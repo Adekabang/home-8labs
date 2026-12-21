@@ -3,8 +3,8 @@ title: "Connect to Windows with RDP"
 description: "Use the approved Windows endpoint and verify the remote identity."
 contentId: "customer-getting-started-rdp"
 owner: "8Labs support"
-reviewedVersion: "LabsPanel 6.0.17"
-reviewedDate: "2026-11-19"
+reviewedVersion: "LabsPanel 6.0.47"
+reviewedDate: "2026-12-22"
 translationStatus: "original"
 ---
 
@@ -15,7 +15,7 @@ This guide does not promise Windows image availability or a license entitlement.
 
 Confirm the supported Windows edition, guest account, initial password source, and RDP permission with your service details.
 Find the assigned endpoint in [network information](/docs/servers/network/).
-A NAT service needs an external address and external port; do not use its private guest address from the internet.
+For NAT, copy the gateway address and public port from [Port Forwards](/docs/servers/network/#port-forwards-nat). Enter both in Remote Desktop, for example `gateway.example.com:43389`. Windows normally listens on private port `3389`.
 Prefer an approved VPN or restricted source rule. Do not expose RDP to every internet address for troubleshooting.
 Keep [browser console access](/docs/servers/console/) available before editing guest firewall or networking.
 
