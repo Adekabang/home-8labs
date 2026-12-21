@@ -32,6 +32,10 @@ Adding a rule attempts to enable the VM firewall **before** creating the rule. E
 
 Open **Firewall** on the selected server. Read the status above the rule list, then choose **Check again** after an administrator corrects a problem.
 
+![The firewall reports filtering enabled on all network interfaces and offers Check again.](../../../../assets/docs/firewall-status.webp)
+
+_Check whether each interface can filter traffic._
+
 | What the status reports | What it means |
 | --- | --- |
 | Enabled on all network interfaces | The datacenter and VM switches are on, the node service is running and all current interfaces have filtering enabled. Test the actual connection separately. |
