@@ -9,7 +9,8 @@
     "readOnlyNetworkGuard": "After inventory capture, server pages blocked fetch/XHR methods other than GET, HEAD and OPTIONS; window.open was disabled. No console launch button was pressed.",
     "stateObservationLimit": "Displayed Running labels and usage are observed UI values only, not an independently verified guest-health claim; blocked POST refreshes can leave an observed value stale.",
     "sanitization": "Names, emails, hostnames, server IDs, IPs and relevant attributes were replaced in the DOM before capture. No terminal canvas, node metadata, credential, notification content or raw browser chrome was captured.",
-    "metadata": "Final WEBP containers retain only their VP8 pixel chunk; EXIF, XMP and ICC chunks are absent."
+    "metadata": "Final WEBP containers retain only their VP8 pixel chunk; EXIF, XMP and ICC chunks are absent.",
+    "scope": "These general notes describe the original v5.3.15 capture session. Later images have their own source, limitations and privacy review records."
   },
   "captures": [
     {
@@ -434,7 +435,10 @@
       "featureFlagObservation": "Synthetic account used enabled TOTP. No production feature availability inferred.",
       "viewport": null,
       "viewportObservation": "Original CSS viewport and device scale were not retained; source raster is 1024 by 576 pixels. Do not infer viewport from raster dimensions.",
-      "raster": { "width": 380, "height": 256 },
+      "raster": {
+        "width": 380,
+        "height": 256
+      },
       "theme": "dark",
       "capturedAt": "2026-11-17T17:35:43.248965+00:00",
       "captureTimeObservation": "Timestamp retained from source screenshot filesystem metadata, not a new capture performed during this documentation edit.",
@@ -453,7 +457,10 @@
         "id": "Dialog Confirm your identity dengan kolom Authenticator code kosong tanpa kolom password atau PIN."
       },
       "review_type": "independent_review",
-      "reviewer": { "capture": "Main", "independent": "TechnicalFlows" },
+      "reviewer": {
+        "capture": "Main",
+        "independent": "TechnicalFlows"
+      },
       "privacyApproved": true,
       "privacy": {
         "domSanitizedBeforeCapture": true,
@@ -482,6 +489,82 @@
         "An empty confirmation dialog does not prove a successful password change, guest update, or availability of the Paymenter PIN generator.",
         "English UI labels remain unchanged. Indonesian alt text and caption are translations only."
       ]
+    },
+    {
+      "id": "firewall-status",
+      "file": "firewall-status.webp",
+      "sha256": "9eaf3b51ca7515c230601c423500fd47f2981faba7d1c2fdcdc955f2823b4b07",
+      "article": "docs/servers/firewall/",
+      "route": "/servers/:exampleServer/firewall",
+      "audience": "customer",
+      "permission": "Authorized staging release and browser testing with temporary account. No configuration changes saved.",
+      "panelVersion": "v6.0.43",
+      "edgetermVersion": null,
+      "featureFlags": [],
+      "featureFlagObservation": "No feature flags changed.",
+      "viewport": {
+        "width": 390,
+        "height": 960,
+        "deviceScaleFactor": 1
+      },
+      "raster": {
+        "width": 358,
+        "height": 198
+      },
+      "theme": "light",
+      "capturedAt": "2026-12-20T21:37:47.842407+00:00",
+      "sourceType": "staging-ui-with-synthetic-data",
+      "sourceLabel": "Staging application with synthetic server read responses.",
+      "locale": "en",
+      "caption": {
+        "en": "Check whether each interface can filter traffic.",
+        "id": "Periksa apakah semua antarmuka dapat menyaring trafik."
+      },
+      "alt": {
+        "en": "The firewall reports filtering enabled on all network interfaces and offers Check again.",
+        "id": "Status firewall menunjukkan filter aktif di semua antarmuka dan tombol Check again."
+      },
+      "review_type": "independent_review",
+      "reviewer": {
+        "capture": "Main",
+        "independent": "privacy_643"
+      },
+      "privacyApproved": true,
+      "privacy": {
+        "domSanitizedBeforeCapture": true,
+        "metadataStripped": true,
+        "ocrReviewed": true,
+        "fullResolutionReviewed": true,
+        "independentReview": {
+          "status": "approved",
+          "reviewer": "privacy_643",
+          "reviewerRole": "Independent AI subagent, separate from the capture author. No human certification.",
+          "reviewedAt": "2026-12-21T03:36:47+00:00",
+          "evidence": [
+            "Decoded each lossless WebP with dwebp to a private temporary PNG and visually inspected every crop at its native resolution. No browser chrome or reversible masking was visible.",
+            "Ran the supplied local OCR independently against decoded pixels and compared its output with the images.",
+            "Checked each SHA-256, dimensions and complete RIFF chunk layout with webpinfo and an independent byte parser. Each file has one opaque VP8L chunk without animation, EXIF, XMP, ICC, or trailing bytes.",
+            "Reviewed file names, manifest fields, placeholder routes, article paths, audience, all supplied alt text and captions. No href or title was supplied. No identifying data appeared in that text.",
+            "The crop shows the general filtering message, rule-order guidance and recheck control. OCR corroborated the wording. Both language variants match the crop. The author confirmed a synthetic status response."
+          ],
+          "optimizedWebp": {
+            "sha256": "63e663a968f1bde61332082cf8aae90cc1b27df77f0b9c3da7f0aa5071e06e1b",
+            "reviewedAt": "2026-12-21T03:46:09+00:00",
+            "reviewer": "privacy_643",
+            "decision": "approved",
+            "dimensions": [358, 198],
+            "evidence": [
+              "Inspected the entire dwebp-decoded crop at native size. The status message, rule-order guidance, shield and Check again control match the previously approved synthetic source. The lossy encoding preserves readability. No identifying data or browser chrome is visible.",
+              "Independently ran local OCR on the decoded output. All visible wording was recovered and corroborates the visual inspection.",
+              "webpinfo and direct RIFF parsing confirmed a single opaque VP8 image with no metadata, animation or trailing bytes.",
+              "Both source articles resolve to the approved firewall source hash. Both built article images use the reviewed Astro asset, with correct localized alt text and captions. All four manual links resolve to the approved source hashes. All six captions and alt texts match the reviewed manifests and describe the controls accurately."
+            ]
+          }
+        },
+        "metadataChunksRemaining": ["VP8L"],
+        "canvasCaptured": false
+      },
+      "limitations": "Illustrates controls only. No live customer data or guest connectivity claim."
     }
   ]
 }

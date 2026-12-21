@@ -18,6 +18,10 @@ _Aturan firewall dan panduan urutan aturan._
 
 Buka **Firewall** pada server yang dipilih. Baca status di atas daftar aturan. Pilih **Check again** setelah administrator memperbaiki masalah.
 
+![Status firewall menunjukkan filter aktif di semua antarmuka dan tombol Check again.](../../../../../assets/docs/firewall-status.webp)
+
+_Periksa apakah semua antarmuka dapat menyaring trafik._
+
 | Status | Artinya |
 | --- | --- |
 | **Firewall enabled on all network interfaces** | Firewall pusat data dan VM aktif. Layanan di node berjalan. Semua antarmuka memakai filter. Uji koneksi secara terpisah. |
