@@ -3,8 +3,8 @@ title: Alamat server dan akses jaringan
 description: Baca alamat IPv4, IPv6, dan endpoint NAT, pilih IPv4 utama, serta bedakan pengaturan tersimpan dari konfigurasi sistem tamu.
 contentId: servers-network
 owner: 8Labs support
-reviewedVersion: "LabsPanel 6.0.47"
-reviewedDate: "2026-12-22"
+reviewedVersion: "LabsPanel 6.0.52"
+reviewedDate: "2026-12-23"
 translationStatus: translated
 ---
 
@@ -85,12 +85,12 @@ Pastikan konsol berfungsi. Gunakan aturan individual jika akses pengelolaan haru
 
 ## Mengakses server melalui port forward NAT
 
-Di 8Labs, tim dukungan masih mengatur port NAT di gateway. Anda dapat melihat dan menyalin pemetaan yang sudah tercatat. Pembelian VPS tidak otomatis membuka port SSH atau RDP.
+Pemilik VM ElasticLabs NAT yang memenuhi syarat dapat mengatur port sendiri setelah layanan aktif. VirtualLabs dan paket IPv4 publik tidak menyediakan fitur ini. Pembelian VM tidak otomatis membuka SSH atau RDP.
 
-1. Buka **Overview → Network → Port Forwards** di Cloud Panel.
-2. Cari protokol dan port privat yang sesuai dengan layanan di VM.
-3. Pilih **Copy endpoint** untuk menyalin alamat gateway dan port publik.
-4. Gunakan alamat dan port publik itu di aplikasi SSH atau Remote Desktop.
+1. Buka **Overview → Network → Port forwarding** dengan akun pemilik VM. Periksa kuota dan aturan yang sudah ada.
+2. Jika belum ada aturan yang sesuai, pilih **Add port forward**. Pilih **SSH**, **RDP**, atau **Custom**. Isi **Private port** sesuai port layanan di VM. Untuk layanan khusus, pilih protokol yang digunakan.
+3. Pilih **Create forward** sekali. Saat muncul **Pending** atau **Applying changes**, tunggu sampai statusnya **Configured**. Jangan buat aturan kedua.
+4. Gunakan alamat gateway dan port publik di sebelah kiri tanda panah untuk terhubung. Angka di sebelah kanan adalah port di VM. Untuk aturan manual, gunakan **Copy endpoint** jika tersedia.
 
 Contoh berikut memakai alamat fiktif. Ganti alamat dan port dengan nilai di panel Anda.
 
@@ -99,13 +99,17 @@ Contoh berikut memakai alamat fiktif. Ganti alamat dan port dengan nilai di pane
 | SSH | `gateway.example.com:20022` | `22` |
 | RDP | `gateway.example.com:43389` | `3389` |
 
-Bagian **Port Forwards** hanya muncul jika ada catatan. Jika bagian ini kosong atau alamat gateway tidak lengkap, [hubungi dukungan](/id/docs/help/contact/). Sertakan ID server, port privat, protokol (TCP, UDP, atau keduanya), dan tujuan penggunaan. Jangan kirim kata sandi atau kunci privat.
+**Jika tombol tidak tersedia**
+
+- **Read-only** berarti Anda perlu bantuan untuk mengubah aturan tersebut. Aturan impor tetap memakai kuota.
+- Jika kuota penuh, pilih **Remove** hanya untuk aturan yang sudah tidak dipakai. Konfirmasi penghapusan dan tunggu sampai kuota tersedia. Koneksi melalui port itu akan terputus.
+- **Requests disabled** membatasi perubahan. **Paused by admin** berarti penerusan trafik sedang dijeda. Jika fitur hilang, status gagal, atau Anda perlu tambahan kuota, [hubungi dukungan](/id/docs/help/contact/). Sertakan ID server, protokol, port privat, dan status yang muncul. Jangan kirim kata sandi atau kunci privat.
 
 ### Mengubah port SSH atau RDP di VM
 
 Buka [konsol](/id/docs/servers/console/) sebelum mengubah port. Pertahankan sesi lama sampai koneksi baru berhasil.
 
-Misalnya, Anda ingin memindahkan SSH dari port privat `22` ke `2222`. Minta dukungan mengarahkan port publik ke `2222` dan mengonfirmasi alamat akhirnya. Sesuaikan layanan dan firewall di VM. Uji koneksi baru melalui alamat publik yang dikonfirmasi. Setelah berhasil, tutup akses lama yang tidak diperlukan.
+Misalnya, Anda ingin memindahkan SSH dari port privat `22` ke `2222`. Aktifkan SSH di port `2222` dan izinkan port itu di firewall VM. Pilih **Change private port**, masukkan `2222`, lalu pilih **Save private port**. Tunggu status **Configured**. Port publik tetap sama. Uji koneksi baru melalui alamat publik yang dikonfirmasi. Setelah berhasil, tutup akses lama yang tidak diperlukan.
 
 Catatan di panel tidak menjamin trafik mencapai VM. Jika koneksi gagal, periksa layanan di VM, protokol, dan kedua firewall. Minta dukungan memeriksa aturan gateway sebelum mencoba lagi.
 

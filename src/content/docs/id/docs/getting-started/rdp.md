@@ -15,7 +15,7 @@ Panduan ini tidak menjamin ketersediaan image Windows atau hak lisensinya.
 
 Pastikan edisi Windows, akun tamu, sumber kata sandi awal, dan izin RDP pada rincian layanan.
 Temukan alamat tujuan pada [informasi jaringan](/id/docs/servers/network/).
-Untuk NAT, salin alamat dan port publik dari [Port Forwards](/id/docs/servers/network/#port-forwards-nat). Masukkan keduanya di Remote Desktop, misalnya `gateway.example.com:43389`. Port privat Windows biasanya `3389`.
+Untuk NAT, salin alamat dan port publik dari [Port forwarding](/id/docs/servers/network/#port-forwards-nat). Masukkan keduanya di Remote Desktop, misalnya `gateway.example.com:43389`. Port privat Windows biasanya `3389`.
 Utamakan VPN yang disetujui atau aturan sumber terbatas. Jangan membuka RDP untuk seluruh internet demi diagnosis.
 Pastikan [konsol peramban](/id/docs/servers/console/) berfungsi sebelum mengubah firewall atau jaringan tamu.
 

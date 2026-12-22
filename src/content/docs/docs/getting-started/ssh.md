@@ -20,7 +20,7 @@ translationStatus: "original"
 A key-only deployment may have no usable root password. Adding an account SSH key later does not prove an existing guest received it.
 Never share private keys, passwords, or a console launch link.
 
-For NAT, use the public port from [Port Forwards](/docs/servers/network/#port-forwards-nat) with `-p`. Contact support if the host or port is missing.
+For NAT, use the public port from [Port forwarding](/docs/servers/network/#port-forwards-nat) with `-p`. If you own an eligible NAT VM, follow the linked steps to create a mapping.
 
 ## Verify the host fingerprint
 
