@@ -3,8 +3,8 @@ title: "Hubungkan Windows dengan RDP"
 description: "Gunakan alamat Windows yang diizinkan dan verifikasi identitas server."
 contentId: "customer-getting-started-rdp"
 owner: "8Labs support"
-reviewedVersion: "LabsPanel 6.0.17"
-reviewedDate: "2026-11-19"
+reviewedVersion: "LabsPanel 6.0.47"
+reviewedDate: "2026-12-22"
 translationStatus: "translated"
 ---
 
@@ -15,7 +15,7 @@ Panduan ini tidak menjamin ketersediaan image Windows atau hak lisensinya.
 
 Pastikan edisi Windows, akun tamu, sumber kata sandi awal, dan izin RDP pada rincian layanan.
 Temukan alamat tujuan pada [informasi jaringan](/id/docs/servers/network/).
-Layanan NAT memerlukan alamat dan port eksternal; jangan memakai alamat privat tamu dari internet.
+Untuk NAT, salin alamat dan port publik dari [Port Forwards](/id/docs/servers/network/#port-forwards-nat). Masukkan keduanya di Remote Desktop, misalnya `gateway.example.com:43389`. Port privat Windows biasanya `3389`.
 Utamakan VPN yang disetujui atau aturan sumber terbatas. Jangan membuka RDP untuk seluruh internet demi diagnosis.
 Pastikan [konsol peramban](/id/docs/servers/console/) berfungsi sebelum mengubah firewall atau jaringan tamu.
 

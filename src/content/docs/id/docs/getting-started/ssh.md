@@ -3,8 +3,8 @@ title: "Hubungkan server dengan SSH"
 description: "Verifikasi kunci host dan diagnosis SSH tanpa melemahkan autentikasi."
 contentId: "customer-getting-started-ssh"
 owner: "8Labs support"
-reviewedVersion: "LabsPanel 5.3.15"
-reviewedDate: "2026-11-02"
+reviewedVersion: "LabsPanel 6.0.47"
+reviewedDate: "2026-12-22"
 translationStatus: "translated"
 ---
 
@@ -20,6 +20,8 @@ translationStatus: "translated"
 Penyediaan dengan kunci saja mungkin tidak menetapkan kata sandi root.
 Menambahkan kunci SSH akun belakangan tidak membuktikan kunci itu sudah diterapkan pada tamu yang ada.
 Jangan membagikan kunci privat, kata sandi, atau tautan peluncuran konsol.
+
+Untuk NAT, gunakan port publik dari [Port Forwards](/id/docs/servers/network/#port-forwards-nat) pada opsi `-p`. Jika alamat atau port belum tersedia, hubungi dukungan.
 
 ## Verifikasi sidik jari host
 
@@ -44,6 +46,8 @@ Ganti alamat, nama pengguna, port, dan lokasi kunci dengan nilai layanan Anda.
 ```bash
 # Contoh IPv4 publik
 ssh -p 22 ubuntu@192.0.2.10
+# NAT IPv4 dengan port publik 20022 dan port privat 22
+ssh -p 20022 ubuntu@gateway.example.com
 # Contoh IPv6 publik
 ssh -p 22 ubuntu@2001:db8::10
 # Pilih kunci privat yang sudah tersimpan secara lokal

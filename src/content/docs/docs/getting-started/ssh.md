@@ -3,8 +3,8 @@ title: "Connect with SSH"
 description: "Verify the host key and diagnose SSH without weakening authentication."
 contentId: "customer-getting-started-ssh"
 owner: "8Labs support"
-reviewedVersion: "LabsPanel 5.3.15"
-reviewedDate: "2026-11-02"
+reviewedVersion: "LabsPanel 6.0.47"
+reviewedDate: "2026-12-22"
 translationStatus: "original"
 ---
 
@@ -19,6 +19,8 @@ translationStatus: "original"
 
 A key-only deployment may have no usable root password. Adding an account SSH key later does not prove an existing guest received it.
 Never share private keys, passwords, or a console launch link.
+
+For NAT, use the public port from [Port Forwards](/docs/servers/network/#port-forwards-nat) with `-p`. Contact support if the host or port is missing.
 
 ## Verify the host fingerprint
 
@@ -43,6 +45,8 @@ Replace the address, username, port, and key path with your service values.
 ```bash
 # Public IPv4 example
 ssh -p 22 ubuntu@192.0.2.10
+# NAT IPv4 with public port 20022 and private port 22
+ssh -p 20022 ubuntu@gateway.example.com
 # Public IPv6 example
 ssh -p 22 ubuntu@2001:db8::10
 # Select a private key already stored on your computer
