@@ -3,8 +3,8 @@ title: Server addresses and network access
 description: Read IPv4, IPv6, and NAT endpoints, select a primary IPv4, and distinguish saved network settings from guest configuration.
 contentId: servers-network
 owner: 8Labs support
-reviewedVersion: "LabsPanel 6.0.47"
-reviewedDate: "2026-12-22"
+reviewedVersion: "LabsPanel 6.0.52"
+reviewedDate: "2026-12-23"
 translationStatus: original
 ---
 
@@ -85,12 +85,12 @@ Keep a working console available. Use individual rules instead if management acc
 
 ## Connect through recorded NAT port forwards
 
-8Labs support currently configures NAT rules on the gateway. You can view and copy recorded mappings. Buying a VPS does not automatically open SSH or RDP.
+Eligible ElasticLabs NAT owners can manage ports once the service is active. VirtualLabs and public IPv4 plans do not include this feature. Buying a VM does not open SSH or RDP.
 
-1. In Cloud Panel, open **Overview → Network → Port Forwards**.
-2. Find the protocol and private port for the service in your VM.
-3. Select **Copy endpoint** to copy the gateway address and public port.
-4. Use that address and public port in your SSH or Remote Desktop client.
+1. Sign in as the VM owner. Open **Overview → Network → Port forwarding** and check the allowance and existing mappings.
+2. If no mapping matches, select **Add port forward**. Choose **SSH**, **RDP**, or **Custom**. Enter the **Private port** your service listens on. For a custom service, select its protocol.
+3. Select **Create forward** once. If you see **Pending** or **Applying changes**, wait for **Configured**. Do not submit a duplicate.
+4. Connect to the gateway and public port on the left of the arrow. The number on the right is the port inside the VM. For manual records, use **Copy endpoint** when available.
 
 Replace these example addresses and ports with the values in your panel.
 
@@ -99,13 +99,17 @@ Replace these example addresses and ports with the values in your panel.
 | SSH | `gateway.example.com:20022` | `22` |
 | RDP | `gateway.example.com:43389` | `3389` |
 
-**Port Forwards** appears only when records exist. If the section or gateway address is missing, [contact support](/docs/help/contact/). Include the server ID, private port, protocol (TCP, UDP, or both), and purpose. Never send passwords or private keys.
+**If a control is missing**
+
+- **Read-only** mappings require support to change. Imported mappings still count toward the allowance.
+- If all slots are used, choose **Remove** only for an unused mapping. Confirm and wait for a free slot. This interrupts connections through that port.
+- **Requests disabled** restricts changes. **Paused by admin** means forwarding is being paused. For missing access, failed confirmation or extra slots, [contact support](/docs/help/contact/). Include the server ID, protocol, private port and visible status. Never send passwords or private keys.
 
 ### Change the SSH or RDP port in the VM
 
 Open the [console](/docs/servers/console/) before changing ports. Keep your existing session open until a new connection succeeds.
 
-For example, you want to move SSH from private port `22` to `2222`. Ask support to forward the public port to `2222` and confirm the resulting endpoint. Update the service and firewall in the VM. Test a new connection through the confirmed public endpoint. Close unused access to the old port only after the test succeeds.
+For example, you want to move SSH from private port `22` to `2222`. Make SSH listen on `2222` and allow it in the guest firewall. Select **Change private port**, enter `2222`, then select **Save private port**. Wait for **Configured**. The public port stays the same. Test a new connection through the confirmed public endpoint. Close unused access to the old port only after the test succeeds.
 
 A panel record does not prove traffic reaches your VM. If the connection fails, check the guest service, protocol, and both firewalls. Ask support to verify the gateway rule before retrying.
 

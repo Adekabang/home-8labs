@@ -21,7 +21,7 @@ Penyediaan dengan kunci saja mungkin tidak menetapkan kata sandi root.
 Menambahkan kunci SSH akun belakangan tidak membuktikan kunci itu sudah diterapkan pada tamu yang ada.
 Jangan membagikan kunci privat, kata sandi, atau tautan peluncuran konsol.
 
-Untuk NAT, gunakan port publik dari [Port Forwards](/id/docs/servers/network/#port-forwards-nat) pada opsi `-p`. Jika alamat atau port belum tersedia, hubungi dukungan.
+Untuk NAT, gunakan port publik dari [Port forwarding](/id/docs/servers/network/#port-forwards-nat) pada opsi `-p`. Jika Anda pemilik VM NAT yang memenuhi syarat, ikuti panduan tersebut untuk membuat aturan.
 
 ## Verifikasi sidik jari host
 

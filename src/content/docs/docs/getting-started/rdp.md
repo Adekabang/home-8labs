@@ -15,7 +15,7 @@ This guide does not promise Windows image availability or a license entitlement.
 
 Confirm the supported Windows edition, guest account, initial password source, and RDP permission with your service details.
 Find the assigned endpoint in [network information](/docs/servers/network/).
-For NAT, copy the gateway address and public port from [Port Forwards](/docs/servers/network/#port-forwards-nat). Enter both in Remote Desktop, for example `gateway.example.com:43389`. Windows normally listens on private port `3389`.
+For NAT, copy the gateway address and public port from [Port forwarding](/docs/servers/network/#port-forwards-nat). Enter both in Remote Desktop, for example `gateway.example.com:43389`. Windows normally listens on private port `3389`.
 Prefer an approved VPN or restricted source rule. Do not expose RDP to every internet address for troubleshooting.
 Keep [browser console access](/docs/servers/console/) available before editing guest firewall or networking.
 
